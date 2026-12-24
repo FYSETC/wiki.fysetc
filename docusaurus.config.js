@@ -17,7 +17,7 @@ module.exports = async function () {
     tagline: 'Product documentation · Hardware references · Configuration guides',
     favicon: 'images/favicon.ico',
     url: process.env.SITE_URL || 'http://localhost:3000',
-    baseUrl: process.env.SITE_BASE_URL || '/wiki.fysetc/',
+    baseUrl: process.env.SITE_BASE_URL || '/',
     organizationName: "FYSETC",
     projectName: "wiki.fysetc",
     trailingSlash: true,

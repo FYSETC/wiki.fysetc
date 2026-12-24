@@ -53,8 +53,8 @@ jobs:
 
       - name: Build static site
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          SITE_BASE_URL: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: https://fysetc.github.io
+          SITE_BASE_URL: /
         run: npm run build
 
       - name: Upload static site

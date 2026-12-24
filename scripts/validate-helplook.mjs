@@ -61,7 +61,7 @@ const result = {articlesPerLocale: files.map(list => list.length), sourceDocumen
   mappedSourceArticles: report.articles.length, localImageReferences: imageReferences, externalImages,
   newImages: importedImages.size, newDuplicateImages: duplicates, errors};
 if (process.argv.includes('--rendered')) {
-  const base = '/' + (process.env.SITE_BASE_URL || '/wiki.fysetc/').split('/').filter(Boolean).join('/');
+  const base = '/' + (process.env.SITE_BASE_URL || '/').split('/').filter(Boolean).join('/');
   let pages = 0;
   let renderedImages = 0;
   for (const article of report.articles) for (const locale of ['en', 'zh-Hans']) {

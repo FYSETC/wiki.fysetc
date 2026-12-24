@@ -39,12 +39,12 @@ npm.cmd run build
 npm.cmd run serve -- --host 127.0.0.1 --port 3000 --no-open
 ```
 
-访问（默认 baseUrl 为 /wiki.fysetc/）：
+访问（默认 baseUrl 为 /）：
 
-- 英文首页：`http://127.0.0.1:3000/wiki.fysetc/`
-- 中文首页：`http://127.0.0.1:3000/wiki.fysetc/zh-Hans/`
-- 英文文档总览：`http://127.0.0.1:3000/wiki.fysetc/docs/overview/`
-- 中文文档总览：`http://127.0.0.1:3000/wiki.fysetc/zh-Hans/docs/overview/`
+- 英文首页：`http://127.0.0.1:3000/`
+- 中文首页：`http://127.0.0.1:3000/zh-Hans/`
+- 英文文档总览：`http://127.0.0.1:3000/docs/overview/`
+- 中文文档总览：`http://127.0.0.1:3000/zh-Hans/docs/overview/`
 
 生产构建会为原来的 /en/ 页面生成跳转，旧英文链接仍可访问。
 
