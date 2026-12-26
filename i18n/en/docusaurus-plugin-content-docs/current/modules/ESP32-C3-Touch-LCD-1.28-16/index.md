@@ -14,7 +14,9 @@ ESP32-C3-Touch-LCD-1.28-16 is a round touch display development board from FYSET
 
 It works as a desktop status monitor for Bambu Lab printers, and can also be used by developers as a general-purpose ESP32-C3 touch HMI: connect sensors, build custom dashboards, or control a filament dry box or air purifier.
 
-![](/images/esp32-c3-touch-lcd-1-28-16-ESP32-C3-Touch-LCD-1.28-16.png)
+| Back (PCB) | Front (display off) | BambuHelper in use |
+| --- | --- | --- |
+| ![](/images/esp32-c3-touch-lcd-1-28-16-BOT.jpg) | ![](/images/esp32-c3-touch-lcd-1-28-16-TOP.jpg) | ![](/images/esp32-c3-touch-lcd-1-28-16-bambuhelper.jpg) |
 
 **Version**: current PCB revision is **V1.1**; quote this when reporting issues or requesting support.
 

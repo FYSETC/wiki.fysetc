@@ -14,7 +14,9 @@ ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，
 
 它既可以作为拓竹（Bambu Lab）打印机的桌面状态监视器，也可以由开发者当作通用 ESP32-C3 触控 HMI 使用：连接传感器、做触摸仪表盘、控制耗材干燥箱或空气净化器，等等。
 
-![](/images/esp32-c3-touch-lcd-1-28-16-ESP32-C3-Touch-LCD-1.28-16.png)
+| 背面（PCB） | 正面（未点亮） | BambuHelper 工作界面 |
+| --- | --- | --- |
+| ![](/images/esp32-c3-touch-lcd-1-28-16-BOT.jpg) | ![](/images/esp32-c3-touch-lcd-1-28-16-TOP.jpg) | ![](/images/esp32-c3-touch-lcd-1-28-16-bambuhelper.jpg) |
 
 **版本信息**：当前板卡版本为 **V1.1**，购买或报修时请以此区分硬件版本。
 
