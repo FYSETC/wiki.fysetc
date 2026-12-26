@@ -176,7 +176,7 @@ ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，
 >
 > 本板使用外置 16 MB Flash（原理图型号 W25Q128JVSIQ），分区布局与 4 MB 板不同。原理图已连接 Flash 的 WP/HOLD。如果使用 16 MB 分区表，请首次完整烧录一次固件，确保分区表与 OTA 槽位一致；在旧分区表设备上仅上传 OTA 镜像可能导致启动异常。
 
-BambuHelper 的配网、打印机接入及开发者适配规范见独立文档：[BambuHelper 配置与使用指南](./bambuhelper-guide.md)。
+BambuHelper 的配网与打印机接入见独立文档：[BambuHelper 配置与使用指南](./bambuhelper-guide.md)。
 
 ## 6. 使用示例 {#ch-6}
 
@@ -184,7 +184,7 @@ BambuHelper 的配网、打印机接入及开发者适配规范见独立文档�
 
 | 示例 | 来源 | 许可 / 使用方式 | 说明 |
 | ---- | ---- | --------------- | ---- |
-| BambuHelper | <https://github.com/Keralots/BambuHelper> | 上游 MIT；引用 / 修改需注明出处 | 拓竹打印机桌面监视器，功能完整（Wi-Fi 配网、Web 配置、OTA、多打印机等），需按本板适配。完整配置与使用见[BambuHelper 配置与使用指南](./bambuhelper-guide.md) |
+| BambuHelper | <https://github.com/Keralots/BambuHelper> | 上游 MIT；引用 / 修改需注明出处 | 拓竹打印机桌面监视器，功能完整（Wi-Fi 配网、Web 配置、OTA、多打印机等）。请烧录仓库 `software/firmware/bambuhelper/` 中的固件。完整配置与使用见[BambuHelper 配置与使用指南](./bambuhelper-guide.md) |
 | buddylab | <https://leroyd.com/buddylab/> | 固件不开源，可直接烧录使用 | 屏幕 8 根线与 BuddyLab Super Mini 方案一致，可尝试其公开固件点亮屏幕；触摸和温湿度不一定被该固件使用。遵守原作者授权条款 |
 
 若你做了有用的示例，欢迎按[技术支持](#ch-9)中的渠道分享。

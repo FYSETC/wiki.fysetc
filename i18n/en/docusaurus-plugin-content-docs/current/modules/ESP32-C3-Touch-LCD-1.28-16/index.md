@@ -176,7 +176,7 @@ If the script reports that no serial port was found, try another data cable, or 
 >
 > This board uses external 16 MB flash (schematic part W25Q128JVSIQ) and a different partition layout from 4 MB boards. The schematic connects the flash WP/HOLD pins. When using a 16 MB partition table, perform one full firmware flash first so the partition table and OTA slots match; uploading only an OTA image onto a device with an old partition table may prevent booting.
 
-For BambuHelper Wi-Fi setup, printer connection and porting details, see the separate guide: [BambuHelper Setup and Configuration Guide](./bambuhelper-guide.md).
+For BambuHelper Wi-Fi setup and printer connection, see the separate guide: [BambuHelper Setup and Configuration Guide](./bambuhelper-guide.md).
 
 ## 6. Usage examples {#ch-6}
 
@@ -184,7 +184,7 @@ Two demos are currently available. Desktop stand STL files are in `hardware/MOD/
 
 | Example | Source | Licence / usage | Notes |
 | ------- | ------ | --------------- | ----- |
-| BambuHelper | <https://github.com/Keralots/BambuHelper> | Upstream MIT; attribution required for reuse / modification | Full-featured Bambu Lab monitor (Wi-Fi setup, Web config, OTA, multiple printers) requiring board adaptation. See [BambuHelper Setup and Configuration Guide](./bambuhelper-guide.md) |
+| BambuHelper | <https://github.com/Keralots/BambuHelper> | Upstream MIT; attribution required for reuse / modification | Full-featured Bambu Lab monitor (Wi-Fi setup, Web config, OTA, multiple printers). Flash the firmware in `software/firmware/bambuhelper/`. See [BambuHelper Setup and Configuration Guide](./bambuhelper-guide.md) |
 | buddylab | <https://leroyd.com/buddylab/> | Closed-source firmware, flashable as-is | The eight display wires match the BuddyLab Super Mini layout, so that public firmware can light the panel; touch and the humidity sensor may be unused. Follow the author's terms |
 
 If you build a useful example, share it through the channels in [Technical support](#ch-9).
