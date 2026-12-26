@@ -126,7 +126,7 @@ ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，
 
 ### 5.1 所需工具
 
-- **烧录现成固件**：Chrome / Edge 浏览器（Web Flasher），或 `esptool` / `esptool-js`。
+- **烧录现成固件**：优先使用产品仓库提供的 Windows 一键烧录 `flash.bat`。也可以用 `esptool` 手动写入。BambuHelper 网页烧录器目前还没有本板。
 - **从源码编译**：PlatformIO（建议配合 VS Code / PIO Core）。
 - **串口监视波特率**：115200。
 
@@ -139,10 +139,38 @@ ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，
 
 ### 5.3 烧录与更新
 
-- **一键烧录**：仓库 `software/firmware/` 下分 `bambuhelper`、`buddylab`、`test` 三个文件夹。进入对应文件夹，双击 `flash.bat`，用 esptool 写入该固件。
-- **网页烧录**：打开 <https://keralots.github.io/BambuHelper/>。若列表里没有本板，不要选择引脚不同的 `esp32c3_round`，改用 `software/firmware/bambuhelper/flash.bat`。
-- **手动烧录**：BambuHelper 按 `software/README.md` 的地址写入。单独的 `firmware.bin` 是应用程序，地址是 `0x10000`，不要从 `0x0` 写入。烧录模式用 DIO；原理图已连接 Flash 的 WP/HOLD。
-- **OTA 更新**：设备联网后进 Web 配置页 → `WiFi & System` → `Firmware update`，可检查更新或上传 `*-ota.bin`。
+产品仓库已经放好三套固件和 Windows 一键烧录脚本。请先下载完整仓库，不要只下载某一个 `.bin`：
+
+<https://github.com/FYSETC/ESP32-C3-Touch-LCD-1.28-16>
+
+也可以在仓库页点 **Code → Download ZIP**，解压后再烧录。
+
+#### 一键烧录
+
+1. 关闭 Arduino IDE、PlatformIO 串口监视器或其他串口助手，避免占用串口。
+2. 用支持数据传输的 USB 线，把板子 Type-C 接到电脑。
+3. 打开仓库里的 `software/firmware/`，按用途进入对应文件夹：
+
+| 文件夹 | 固件 | 用途 |
+| ------ | ---- | ---- |
+| `bambuhelper` | BambuHelper | 拓竹打印机桌面监视 |
+| `buddylab` | buddylab | 示例固件 |
+| `test` | 出厂测试 | 工厂测试 |
+
+4. 双击该文件夹里的 `flash.bat`。
+5. 脚本会调用仓库自带的 `software/tools/esptool.exe`，自动查找 ESP32-C3 串口，并按正确地址写入该文件夹中的固件。烧录模式为 DIO、80 MHz、16 MB。
+6. 窗口出现 `[OK] Flash complete.` 即成功。窗口会停住，按任意键关闭。
+7. 若电脑上同时接了多块板，在该文件夹打开命令行，运行 `flash.bat COM12`，把 `COM12` 换成设备管理器里的实际端口。
+
+烧录 BambuHelper 成功后，首次启动会出现热点 `BambuHelper-xxxx`，密码 `bambu1234`。配网步骤见 [BambuHelper 配置与使用指南](./bambuhelper-guide.md)。
+
+若提示没有找到串口：换一根数据线，或按上文 5.2 进入下载模式后再双击 `flash.bat`。
+
+#### 其他烧录方式
+
+- **网页烧录**：BambuHelper 官方网页烧录器 <https://keralots.github.io/BambuHelper/> 目前还没有本板。不要选择引脚不同的 `esp32c3_round`，请改用上面的 `software/firmware/bambuhelper/flash.bat`。
+- **手动烧录**：BambuHelper 按仓库 `software/README.md` 的地址写入 `bootloader.bin`、`partitions.bin`、`boot_app0.bin` 和 `firmware.bin`。buddylab 和测试固件没有 `boot_app0.bin`。单独的 `firmware.bin` 是应用程序，地址是 `0x10000`，不要从 `0x0` 写入。烧录模式用 DIO；原理图已连接 Flash 的 WP/HOLD。
+- **OTA 更新**：设备联网后进 Web 配置页 → `WiFi & System` → `Firmware update`，可检查更新或上传 `*-ota.bin`。首次完整烧录请用 USB 和 `flash.bat`，不要只靠 OTA 更换分区表。
 
 > **关于 16 MB Flash**
 >
@@ -179,7 +207,7 @@ BambuHelper 的配网、打印机接入及开发者适配规范见独立文档�
 | 无法连接打印机 | 设备 IP / 序列号 / Access Code 填错；打印机 LAN 模式未开启 | 核对三项参数；确认打印机与屏幕在同一局域网，必要时开启开发者 / LAN 模式 |
 | 温湿度读数异常 | I2C 地址冲突；按住 BOOT 拉低了总线；外接设备负载过大 | 松开 BOOT，检查总线上设备地址，减少长线 / 上拉冲突 |
 | ADC 端子读数不对 | 该引脚与板载状态灯共用并带板上阻容滤波 | 用于慢速模拟输入（如 NTC 测温），必要时调整外部电路 |
-| 烧录失败 | 电脑未识别串口；分区表 / Flash 大小设置不匹配 | 先直接用数据线连接；仍无端口再按住 BOOT 并复位。使用对应文件夹里的 `flash.bat` |
+| 烧录失败 | 电脑未识别串口；串口被占用；分区表 / Flash 大小设置不匹配 | 先关闭串口监视器，用数据线连接后双击对应文件夹里的 `flash.bat`。仍无端口再按住 BOOT 并复位。多块板同时连接时运行 `flash.bat COM12` |
 | OTA 后无法启动 | 旧分区表与新固件 OTA 槽不匹配 | 用 USB 完整烧录一次 16 MB 分区表 + 固件 |
 
 ## 8. 致谢 {#ch-8}

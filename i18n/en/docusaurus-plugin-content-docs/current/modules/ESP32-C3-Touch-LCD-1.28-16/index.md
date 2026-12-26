@@ -126,7 +126,7 @@ Repository: <https://github.com/FYSETC/ESP32-C3-Touch-LCD-1.28-16>
 
 ### 5.1 Required tools
 
-- **Flashing a ready-made firmware**: Chrome / Edge (Web Flasher), or `esptool` / `esptool-js`.
+- **Flashing a ready-made firmware**: prefer the Windows one-click `flash.bat` in the product repository. You can also write the images with `esptool`. The BambuHelper web flasher does not list this board yet.
 - **Building from source**: PlatformIO (with VS Code or PIO Core).
 - **Serial monitor baud rate**: 115200.
 
@@ -139,10 +139,38 @@ Repository: <https://github.com/FYSETC/ESP32-C3-Touch-LCD-1.28-16>
 
 ### 5.3 Flashing and updating
 
-- **One-click flash**: `software/firmware/` has three folders: `bambuhelper`, `buddylab` and `test`. Open the folder and double-click `flash.bat` to write that firmware with esptool.
-- **Web flasher**: open <https://keralots.github.io/BambuHelper/>. If this board is not listed, do not pick `esp32c3_round`, whose pins differ. Use `software/firmware/bambuhelper/flash.bat` instead.
-- **Manual flashing**: write the BambuHelper images at the offsets in `software/README.md`. `firmware.bin` alone is the application image and belongs at `0x10000`, not `0x0`. Use DIO flash mode; the schematic connects the flash WP/HOLD pins.
-- **OTA update**: once online, open the Web config page → `WiFi & System` → `Firmware update` to check for updates or upload `*-ota.bin`.
+The product repository already contains three firmware sets and a Windows one-click flash script. Download the whole repository; do not download a single `.bin` by itself:
+
+<https://github.com/FYSETC/ESP32-C3-Touch-LCD-1.28-16>
+
+You can also use **Code → Download ZIP** on the repository page, then unzip it before flashing.
+
+#### One-click flash
+
+1. Close the Arduino IDE, the PlatformIO serial monitor, or any other serial tool so the port is free.
+2. Connect the board Type-C port to the computer with a USB cable that supports data.
+3. Open `software/firmware/` and enter the folder for the firmware you want:
+
+| Folder | Firmware | Use |
+| ------ | -------- | --- |
+| `bambuhelper` | BambuHelper | Bambu Lab printer desktop monitor |
+| `buddylab` | buddylab | Example firmware |
+| `test` | Factory test | Factory test |
+
+4. Double-click `flash.bat` in that folder.
+5. The script calls the bundled `software/tools/esptool.exe`, finds the ESP32-C3 serial port, and writes the files in that folder at the correct offsets. Flash mode is DIO, 80 MHz, 16 MB.
+6. `[OK] Flash complete.` means the write succeeded. The window stays open; press any key to close it.
+7. If more than one board is connected, open a command prompt in that folder and run `flash.bat COM12`, replacing `COM12` with the port shown in Device Manager.
+
+After a successful BambuHelper flash, the first boot creates the hotspot `BambuHelper-xxxx` with password `bambu1234`. Setup steps are in the [BambuHelper Setup and Configuration Guide](./bambuhelper-guide.md).
+
+If the script reports that no serial port was found, try another data cable, or follow section 5.2 and double-click `flash.bat` again.
+
+#### Other flashing methods
+
+- **Web flasher**: the official BambuHelper flasher at <https://keralots.github.io/BambuHelper/> does not list this board yet. Do not pick `esp32c3_round`, whose pins differ. Use `software/firmware/bambuhelper/flash.bat` above.
+- **Manual flashing**: write the BambuHelper images `bootloader.bin`, `partitions.bin`, `boot_app0.bin` and `firmware.bin` at the offsets in `software/README.md`. The buddylab and test sets have no `boot_app0.bin`. `firmware.bin` alone is the application image and belongs at `0x10000`, not `0x0`. Use DIO flash mode; the schematic connects the flash WP/HOLD pins.
+- **OTA update**: once online, open the Web config page → `WiFi & System` → `Firmware update` to check for updates or upload `*-ota.bin`. Use USB and `flash.bat` for the first full flash; do not rely on OTA to change the partition table.
 
 > **About the 16 MB Flash**
 >
@@ -179,7 +207,7 @@ If you build a useful example, share it through the channels in [Technical suppo
 | Cannot connect to printer | Wrong IP / serial / Access Code, or printer LAN mode disabled | Verify all three values; ensure printer and display are on the same LAN and enable developer / LAN mode if needed |
 | Abnormal temperature / humidity readings | I2C address conflict, BOOT held down pulling SCL low, excessive bus load | Release BOOT, check device addresses, shorten cables / reduce pull-up conflicts |
 | Incorrect ADC readings | Shared with the onboard status LED and onboard RC filtering | Use for slow analogue input such as an NTC thermistor, or adjust external circuitry |
-| Flashing fails | Serial port not detected; partition table / Flash size mismatch | Connect with a data cable first; if no port appears, hold BOOT and reset. Use `flash.bat` in the matching firmware folder |
+| Flashing fails | Serial port not detected; port busy; partition table / Flash size mismatch | Close the serial monitor, connect with a data cable, then double-click `flash.bat` in the matching folder. If no port appears, hold BOOT and reset. If more than one board is connected, run `flash.bat COM12` |
 | Device fails to boot after OTA | Old partition table does not match the new OTA slots | Perform a full USB flash with the 16 MB partition table + firmware |
 
 ## 8. Acknowledgements {#ch-8}
