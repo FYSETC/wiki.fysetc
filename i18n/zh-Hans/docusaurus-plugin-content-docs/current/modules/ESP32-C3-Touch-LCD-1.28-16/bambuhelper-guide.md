@@ -12,15 +12,6 @@ description: "ESP32-C3-Touch-LCD-1.28-16 上 BambuHelper 固件的配网、打�
 
 > **说明**：BambuHelper 上游代码的修改与 PR 由项目维护者提交。本文只整理阅读源码后总结出的配置与适配规范，供使用者与二次开发者参考，不代表已向上游提交变更。通用烧录步骤见主说明书[软件指南](./index.md#ch-5)。
 
-## 目录
-
-- [1. 配网与接入拓竹打印机](#bh-1)
-- [2. 日常使用与维护](#bh-2)
-- [3. 开发者适配规范](#bh-3)
-- [4. 许可与署名](#bh-4)
-
----
-
 ## 1. 配网与接入拓竹打印机 {#bh-1}
 
 以下步骤对应项目仓库 `software/Safety Guide/README.md` 中的图示。
@@ -180,7 +171,7 @@ pio run -e fysetc_c3_128          # 假定新增的适配环境名称
 
 ### 3.5 触控、蜂鸣器与状态 LED
 
-- **触控**：本板触控芯片为 **CST816D**，选择对应 CST816 后端，并设置其 `*_SDA / *_SCL / *_RST / *_IRQ` 宏（I2C SCL=GPIO9、SDA=GPIO8、RST=GPIO1、INT=GPIO10）。仓库 `software/boards/ESP32-C3-Touch-LCD-1.28-16.ini` 的 `buddylab_c3_16mb` 环境已写入触摸和 SHT40 引脚。通用 DIY 目标默认不假定这些 GPIO，需在板级配置或 Web 页中补上。
+- **触控**：本板触控芯片为 **CST816D**，选择对应 CST816 后端，并设置其 `*_SDA / *_SCL / *_RST / *_IRQ` 宏（I2C SCL=GPIO9、SDA=GPIO8、RST=GPIO1、INT=GPIO10）。仓库 `software/boards/ESP32-C3-Touch-LCD-1.28-16.ini` 的 `ESP32-C3-Touch-LCD-1.28-16` 环境已写入触摸和 SHT40 引脚。通用 DIY 目标默认不假定这些 GPIO，需在板级配置或 Web 页中补上。
 - **蜂鸣器**：板上无预留专用引脚；若外接蜂鸣器，可用 `BUZZER_DEFAULT_PIN=0` 后在 Web 页配置，注意不要占用显示与 I2C 引脚。
 - **状态 LED**：板载状态灯数据线在 GPIO0，与 ADC 端子共用；若要使用需确认没有同时把 ADC 端子作模拟输入。`LED_DEFAULT_PIN=0` 表示默认不启用，由用户配置。
 - **按键**：BOOT 为下载模式键且复用 I2C SCL，RESET 为复位键，均不适合作为固件里的通用用户按键。

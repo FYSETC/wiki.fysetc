@@ -8,21 +8,6 @@ description: "FYSETC ESP32-C3-Touch-LCD-1.28-16 圆形触摸显示屏开发板�
 
 # ESP32-C3-Touch-LCD-1.28-16 使用说明书
 
-## 目录
-
-- [1. 产品简介](#ch-1)
-- [2. 主要特性](#ch-2)
-- [3. 典型应用](#ch-3)
-- [4. 硬件指南](#ch-4)
-- [5. 软件指南](#ch-5)
-- [6. 使用示例](#ch-6)
-- [7. 常见问题](#ch-7)
-- [8. 致谢](#ch-8)
-- [9. 技术支持](#ch-9)
-- [10. 购买渠道](#ch-10)
-
----
-
 ## 1. 产品简介 {#ch-1}
 
 ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，基于乐鑫 ESP32-C3（RISC-V，2.4 GHz Wi-Fi / BLE），板载 1.28 英寸圆形触摸 LCD、16 MB SPI Flash 与温湿度传感器，并通过 GH1.25 端子引出 I2C、UART、ADC 与 USB 信号。
@@ -154,8 +139,9 @@ ESP32-C3-Touch-LCD-1.28-16 是 FYSETC 推出的圆形触摸显示屏开发板，
 
 ### 5.3 烧录与更新
 
-- **网页一键烧录**：打开 <https://keralots.github.io/BambuHelper/>。若列表里没有本板，不要选择引脚不同的 `esp32c3_round`，改用仓库 `software/firmware/` 中的 16 MB 镜像。
-- **手动烧录**：使用仓库 `software/firmware/` 中的 16 MB 镜像。首次烧录按 `software/README.md` 的地址写入 `bootloader.bin`、`partitions.bin`、`boot_app0.bin` 和 `firmware.bin`。单独的 `firmware.bin` 是应用程序，地址是 `0x10000`，不要从 `0x0` 写入。若手头是合并后的 `*-Full.bin`，可以从 `0x0` 烧录。烧录模式先用 DIO；原理图已连接 Flash 的 WP/HOLD。
+- **一键烧录**：仓库 `software/firmware/` 下分 `bambuhelper`、`buddylab`、`test` 三个文件夹。进入对应文件夹，双击 `flash.bat`，用 esptool 写入该固件。
+- **网页烧录**：打开 <https://keralots.github.io/BambuHelper/>。若列表里没有本板，不要选择引脚不同的 `esp32c3_round`，改用 `software/firmware/bambuhelper/flash.bat`。
+- **手动烧录**：BambuHelper 按 `software/README.md` 的地址写入。单独的 `firmware.bin` 是应用程序，地址是 `0x10000`，不要从 `0x0` 写入。烧录模式用 DIO；原理图已连接 Flash 的 WP/HOLD。
 - **OTA 更新**：设备联网后进 Web 配置页 → `WiFi & System` → `Firmware update`，可检查更新或上传 `*-ota.bin`。
 
 > **关于 16 MB Flash**
@@ -193,7 +179,7 @@ BambuHelper 的配网、打印机接入及开发者适配规范见独立文档�
 | 无法连接打印机 | 设备 IP / 序列号 / Access Code 填错；打印机 LAN 模式未开启 | 核对三项参数；确认打印机与屏幕在同一局域网，必要时开启开发者 / LAN 模式 |
 | 温湿度读数异常 | I2C 地址冲突；按住 BOOT 拉低了总线；外接设备负载过大 | 松开 BOOT，检查总线上设备地址，减少长线 / 上拉冲突 |
 | ADC 端子读数不对 | 该引脚与板载状态灯共用并带板上阻容滤波 | 用于慢速模拟输入（如 NTC 测温），必要时调整外部电路 |
-| 烧录失败 | 电脑未识别串口；分区表 / Flash 大小设置不匹配 | 先直接用数据线连接；仍无端口再按住 BOOT 并复位。首次烧录使用 `software/firmware/` 的 16 MB 镜像，并按 `software/README.md` 的地址写入 |
+| 烧录失败 | 电脑未识别串口；分区表 / Flash 大小设置不匹配 | 先直接用数据线连接；仍无端口再按住 BOOT 并复位。使用对应文件夹里的 `flash.bat` |
 | OTA 后无法启动 | 旧分区表与新固件 OTA 槽不匹配 | 用 USB 完整烧录一次 16 MB 分区表 + 固件 |
 
 ## 8. 致谢 {#ch-8}

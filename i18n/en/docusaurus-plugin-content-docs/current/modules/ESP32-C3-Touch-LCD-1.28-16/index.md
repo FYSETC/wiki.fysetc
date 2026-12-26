@@ -8,21 +8,6 @@ description: "User manual for the FYSETC ESP32-C3-Touch-LCD-1.28-16 round touch 
 
 # ESP32-C3-Touch-LCD-1.28-16 Manual
 
-## Table of contents
-
-- [1. Introduction](#ch-1)
-- [2. Key features](#ch-2)
-- [3. Typical applications](#ch-3)
-- [4. Hardware guide](#ch-4)
-- [5. Software guide](#ch-5)
-- [6. Usage examples](#ch-6)
-- [7. FAQ](#ch-7)
-- [8. Acknowledgements](#ch-8)
-- [9. Technical support](#ch-9)
-- [10. How to buy](#ch-10)
-
----
-
 ## 1. Introduction {#ch-1}
 
 ESP32-C3-Touch-LCD-1.28-16 is a round touch display development board from FYSETC, based on the Espressif ESP32-C3 (RISC-V, 2.4 GHz Wi-Fi / BLE). It integrates a 1.28-inch round touch LCD, 16 MB of SPI Flash and an onboard temperature/humidity sensor, and exposes I2C, UART, ADC and USB signals through GH1.25 connectors.
@@ -154,8 +139,9 @@ Repository: <https://github.com/FYSETC/ESP32-C3-Touch-LCD-1.28-16>
 
 ### 5.3 Flashing and updating
 
-- **Web flasher**: open <https://keralots.github.io/BambuHelper/>. If this board is not listed, do not pick `esp32c3_round`, whose pins differ. Use the 16 MB images in `software/firmware/` instead.
-- **Manual flashing**: use the 16 MB images in `software/firmware/`. For a first flash, write `bootloader.bin`, `partitions.bin`, `boot_app0.bin` and `firmware.bin` at the offsets in `software/README.md`. `firmware.bin` alone is the application image and belongs at `0x10000`, not `0x0`. A merged `*-Full.bin` can be written from `0x0`. Start with DIO flash mode; the schematic connects the flash WP/HOLD pins.
+- **One-click flash**: `software/firmware/` has three folders: `bambuhelper`, `buddylab` and `test`. Open the folder and double-click `flash.bat` to write that firmware with esptool.
+- **Web flasher**: open <https://keralots.github.io/BambuHelper/>. If this board is not listed, do not pick `esp32c3_round`, whose pins differ. Use `software/firmware/bambuhelper/flash.bat` instead.
+- **Manual flashing**: write the BambuHelper images at the offsets in `software/README.md`. `firmware.bin` alone is the application image and belongs at `0x10000`, not `0x0`. Use DIO flash mode; the schematic connects the flash WP/HOLD pins.
 - **OTA update**: once online, open the Web config page → `WiFi & System` → `Firmware update` to check for updates or upload `*-ota.bin`.
 
 > **About the 16 MB Flash**
@@ -193,7 +179,7 @@ If you build a useful example, share it through the channels in [Technical suppo
 | Cannot connect to printer | Wrong IP / serial / Access Code, or printer LAN mode disabled | Verify all three values; ensure printer and display are on the same LAN and enable developer / LAN mode if needed |
 | Abnormal temperature / humidity readings | I2C address conflict, BOOT held down pulling SCL low, excessive bus load | Release BOOT, check device addresses, shorten cables / reduce pull-up conflicts |
 | Incorrect ADC readings | Shared with the onboard status LED and onboard RC filtering | Use for slow analogue input such as an NTC thermistor, or adjust external circuitry |
-| Flashing fails | Serial port not detected; partition table / Flash size mismatch | Connect with a data cable first; if no port appears, hold BOOT and reset. First flash uses the 16 MB images in `software/firmware/` at the offsets in `software/README.md` |
+| Flashing fails | Serial port not detected; partition table / Flash size mismatch | Connect with a data cable first; if no port appears, hold BOOT and reset. Use `flash.bat` in the matching firmware folder |
 | Device fails to boot after OTA | Old partition table does not match the new OTA slots | Perform a full USB flash with the 16 MB partition table + firmware |
 
 ## 8. Acknowledgements {#ch-8}

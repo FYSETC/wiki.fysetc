@@ -12,15 +12,6 @@ description: "Wi-Fi setup, Bambu Lab printer connection and firmware porting not
 
 > **Note**: Modifications and pull requests to upstream BambuHelper are handled by the project maintainer. This guide summarises conventions found by reading the source, for users and second-party developers; it does not imply that changes have been submitted upstream. For generic flashing steps, see the main manual's [Software guide](./index.md#ch-5).
 
-## Table of contents
-
-- [1. Wi-Fi setup and printer connection](#bh-1)
-- [2. Daily use and maintenance](#bh-2)
-- [3. Developer porting conventions](#bh-3)
-- [4. Licence and attribution](#bh-4)
-
----
-
 ## 1. Wi-Fi setup and printer connection {#bh-1}
 
 The steps below correspond to the illustrations in the repository's `software/Safety Guide/README.md`.
@@ -180,7 +171,7 @@ Compile-time validation rejects mismatched driver/layout, multiple `DISPLAY_*`, 
 
 ### 3.5 Touch, buzzer and status LED
 
-- **Touch**: this board uses a **CST816D** touch controller; select the CST816 backend and set its `*_SDA / *_SCL / *_RST / *_IRQ` macros (I2C SCL=GPIO9, SDA=GPIO8, RST=GPIO1, INT=GPIO10). The `buddylab_c3_16mb` environment in `software/boards/ESP32-C3-Touch-LCD-1.28-16.ini` already sets the touch and SHT40 pins. The generic DIY target does not assume those GPIOs; set them in the board file or on the Web page.
+- **Touch**: this board uses a **CST816D** touch controller; select the CST816 backend and set its `*_SDA / *_SCL / *_RST / *_IRQ` macros (I2C SCL=GPIO9, SDA=GPIO8, RST=GPIO1, INT=GPIO10). The `ESP32-C3-Touch-LCD-1.28-16` environment in `software/boards/ESP32-C3-Touch-LCD-1.28-16.ini` already sets the touch and SHT40 pins. The generic DIY target does not assume those GPIOs; set them in the board file or on the Web page.
 - **Buzzer**: no dedicated onboard pin; if you add an external buzzer, set `BUZZER_DEFAULT_PIN=0` and configure it on the Web page, avoiding display and I2C pins.
 - **Status LED**: the onboard status LED data line is on GPIO0, shared with the ADC connector; make sure the ADC connector is not used as analogue input at the same time. `LED_DEFAULT_PIN=0` leaves it disabled by default for user configuration.
 - **Buttons**: BOOT doubles as the download-mode key and I2C SCL, RESET is the reset key; neither is suitable as a general user button in firmware.
