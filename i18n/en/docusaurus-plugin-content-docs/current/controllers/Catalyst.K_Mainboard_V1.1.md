@@ -187,6 +187,8 @@ When in DFU mode, or after flashing firmware for USB/Serial mode, the green led 
 
 ## Header Jumpers 
 
+### Motor and Voltage Selection
+
 As shown in the figure, To use a 48V stepper motor, connect a 48V power supply to the KF-129 terminal on the right side of the mainboard. By default, the system operates on a single power supply (DC24V). The motor voltage selection jumper is connected to 24V.
 
 ![](/images/catalyst-k-mainboard-v1-1--96dd48e5f0ef340f.png)
@@ -195,6 +197,23 @@ As shown in the figure, To use a 48V stepper motor, connect a 48V power supply t
 :::note Note
 
 Please note that if these interfaces are used as outputs, the high-level voltage of the output is consistent with the voltage selected by the jumper. Please make sure that your peripherals can withstand the range. Generally speaking, only SSR in the accessories of 3D printers can withstand 9-36V control voltage.
+
+### Stepper Driver Communication
+
+#### Fysetc TMC 2209 v3.1
+
+![](/images/)
+
+#### Fysetc TMC 5160
+
+![](/images/)
+
+### Sensorless Homing
+
+The five jumper headers located next to the stepper driver slots control the section of the DIAG for the corresponding driver. (DriverX_DIAG: PE0, DriverY_DIAG: PB13, DriverZ_DIAG: PE1, DriverE0_DIAG: PC4, DriverE1_DIAG: PA15)
+
+![](/images/)
+
 
 :::
 
