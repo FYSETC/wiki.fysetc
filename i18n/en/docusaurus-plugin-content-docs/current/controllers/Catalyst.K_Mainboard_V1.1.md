@@ -202,17 +202,17 @@ Please note that if these interfaces are used as outputs, the high-level voltage
 
 #### Fysetc TMC 2209 v3.1
 
-![](/images/)
+![](/images/catalyst-k-mainboard-v1-1--Driver-Comms_5160.png)
 
 #### Fysetc TMC 5160
 
-![](/images/)
+![](/images/catalyst-k-mainboard-v1-1--Driver-Comms.png)
 
 ### Sensorless Homing
 
 The five jumper headers located next to the stepper driver slots control the section of the DIAG for the corresponding driver. (DriverX_DIAG: PE0, DriverY_DIAG: PB13, DriverZ_DIAG: PE1, DriverE0_DIAG: PC4, DriverE1_DIAG: PA15)
 
-![](/images/)
+![](/images/catalyst-k-mainboard-v1-1--Sensorless.png)
 
 
 :::
