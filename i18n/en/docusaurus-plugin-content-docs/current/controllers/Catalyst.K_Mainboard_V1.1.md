@@ -202,11 +202,11 @@ Please note that if these interfaces are used as outputs, the high-level voltage
 
 #### Fysetc TMC 2209 v3.1
 
-![](/images/catalyst-k-mainboard-v1-1--Driver-Comms_5160.png)
+![](/images/catalyst-k-mainboard-v1-1--Driver-Comms.png)
 
 #### Fysetc TMC 5160
 
-![](/images/catalyst-k-mainboard-v1-1--Driver-Comms.png)
+![](/images/catalyst-k-mainboard-v1-1--Driver-Comms_5160.png)
 
 ### Sensorless Homing
 
