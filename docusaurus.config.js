@@ -41,6 +41,7 @@ module.exports = async function () {
         routeBasePath: 'docs',
         sidebarPath: require.resolve('./sidebars.js'),
         numberPrefixParser: false,
+        showLastUpdateTime: true,
         editLocalizedFiles: true,
         editUrl: ({locale, docPath}) =>
           `https://github.com/FYSETC/wiki.fysetc/edit/new-doc/i18n/${locale}/docusaurus-plugin-content-docs/current/${docPath}`,
@@ -73,6 +74,7 @@ module.exports = async function () {
             : {to: '/docs/'})},
           ...[categoryItem('guides', 'Guides & setup')].filter(Boolean).map(item => ({...item, position: 'left'})),
           {label: 'Community & support', position: 'right', items: [
+            {label: 'Discord', href: 'https://discord.gg/S9nZUCnDgm'},
             {label: 'Wiki feedback', href: 'https://github.com/FYSETC/wiki.fysetc/issues'},
             {label: 'FYSETC website', href: 'https://www.fysetc.com'},
             {label: 'Support forum', href: 'http://forum.fysetc.com/'},
