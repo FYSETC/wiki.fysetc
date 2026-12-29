@@ -1,0 +1,10 @@
+{
+  "label": "ESP32-C3 触摸圆屏 1.28 英寸（16 MB Flash）",
+  "key": "modules/ESP32-C3-Touch-LCD-1.28-16",
+  "position": 110,
+  "collapsed": true,
+  "link": {
+    "type": "doc",
+    "id": "esp32-c3-touch-lcd-1-28-16"
+  }
+}

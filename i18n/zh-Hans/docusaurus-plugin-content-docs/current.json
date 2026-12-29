@@ -62,6 +62,9 @@
   "sidebar.wikiSidebar.category.modules.link.generated-index.description": {
     "message": "FYSETC 模块文档，涵盖工具头板、CAN 与 USB 集线器、UCAN 转接板和 LED 驱动器，含引脚与固件说明。"
   },
+  "sidebar.wikiSidebar.category.modules/ESP32-C3-Touch-LCD-1.28-16": {
+    "message": "ESP32-C3 触摸圆屏 1.28 英寸（16 MB Flash）"
+  },
   "sidebar.wikiSidebar.category.printer-kits": {
     "message": "3D 打印机套件"
   },
