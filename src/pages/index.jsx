@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import officialNavigation from '../../navigation/catalog.json';
+import latestWiki from '../../navigation/latest-wiki.json';
 import siteLinks from '../../navigation/site-links.json';
 import styles from './index.module.css';
 
@@ -25,6 +26,9 @@ const copy = {
     guideUnit: '篇使用指南',
     categoriesTitle: '按类别浏览',
     categoriesIntro: '从产品分类进入完整文档目录。',
+    latestTitle: 'Latest Wiki',
+    latestIntro: '最近更新的六篇文档。',
+    latestRead: '查看文档',
     allDocs: '文档总览',
     productsTitle: '推荐产品',
     productsIntro: '常用硬件的规格、引脚与配置资料。',
@@ -50,6 +54,9 @@ const copy = {
     guideUnit: 'how-to guides',
     categoriesTitle: 'Browse by category',
     categoriesIntro: 'Open a product category to see its complete documentation.',
+    latestTitle: 'Latest Wiki',
+    latestIntro: 'Articles with the most recent updates.',
+    latestRead: 'Read article',
     allDocs: 'All documentation',
     productsTitle: 'Featured products',
     productsIntro: 'Specifications, pinouts, and configuration for commonly used hardware.',
@@ -66,6 +73,14 @@ const copy = {
 
 function Arrow({className}) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
+}
+
+function formatUpdatedAt(value, isEnglish) {
+  if (!value) return '';
+  return new Intl.DateTimeFormat(isEnglish ? 'en-US' : 'zh-CN', {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  }).format(new Date(value));
 }
 
 function Icon({kind, className}) {
@@ -143,6 +158,32 @@ export default function Home() {
                   <Arrow className={styles.categoryArrow} />
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.latestSection} aria-labelledby="latest-wiki-title">
+          <div className={styles.container}>
+            <div className={styles.sectionHead}>
+              <div><h2 id="latest-wiki-title">{text.latestTitle}</h2><p>{text.latestIntro}</p></div>
+              <Link className={styles.textLink} to={docsBase}>{text.allDocs}<Arrow /></Link>
+            </div>
+            <div className={styles.latestGrid}>
+              {latestWiki.map(doc => {
+                const category = categories.find(item => item.id === doc.category);
+                const title = doc.title[language] || doc.title.en;
+                const description = doc.description[language] || doc.description.en;
+                const docPath = doc.path.replace(/^\/docs\/?/, '');
+                return <Link key={doc.id} className={styles.latestCard} to={`${docsBase}${docPath}`}>
+                  <span className={styles.latestMeta}>
+                    <span className={styles.latestCategory}>{category?.[language] || text.allDocs}</span>
+                    {doc.updatedAt && <time className={styles.latestDate} dateTime={doc.updatedAt}>{formatUpdatedAt(doc.updatedAt, isEnglish)}</time>}
+                  </span>
+                  <h3>{title}</h3>
+                  {description && <p>{description}</p>}
+                  <span className={styles.latestAction}>{text.latestRead}<Arrow /></span>
+                </Link>;
+              })}
             </div>
           </div>
         </section>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Catalyst.K_Mainboard_V1.1",
+    "path": "/docs/Catalyst-K-Mainboard-V1-1/",
+    "category": "controllers",
+    "title": {
+      "en": "Catalyst.K_Mainboard_V1.1",
+      "zh": "Catalyst.K_Mainboard_V1.1"
+    },
+    "description": {
+      "en": "FYSETC Catalyst.K V1.1 guide covering STM32H723 specs, operating limits, DFU and CAN mode LED indication, 48V motor jumpers, pinout and connections.",
+      "zh": "CATALYST.K V1.1 主板说明，涵盖 STM32H723 规格、工作限制、24V/48V 跳线设置、DFU 与 CAN 模式 LED 指示及引脚定义。"
+    },
+    "updatedAt": "2026-12-28T15:11:28.000Z"
+  },
+  {
+    "id": "esp32-c3-touch-lcd-1-28-16",
+    "path": "/docs/modules/esp32-c3-touch-lcd-1-28-16/",
+    "category": "modules",
+    "title": {
+      "en": "ESP32-C3-Touch-LCD-1.28-16 Manual",
+      "zh": "ESP32-C3-Touch-LCD-1.28-16 使用说明书"
+    },
+    "description": {
+      "en": "User manual for the FYSETC ESP32-C3-Touch-LCD-1.28-16 round touch display board: introduction, features, applications, hardware, software, examples and FAQ.",
+      "zh": "FYSETC ESP32-C3-Touch-LCD-1.28-16 圆形触摸显示屏开发板使用说明书，覆盖产品简介、主要特性、典型应用、硬件、软件、使用示例与常见问题。"
+    },
+    "updatedAt": "2026-12-26T09:43:39.000Z"
+  },
+  {
+    "id": "esp32-c3-touch-lcd-1-28-16-bambuhelper",
+    "path": "/docs/modules/esp32-c3-touch-lcd-1-28-16/bambuhelper/",
+    "category": "modules",
+    "title": {
+      "en": "BambuHelper Setup and Configuration Guide",
+      "zh": "BambuHelper 配置与使用指南"
+    },
+    "description": {
+      "en": "Wi-Fi setup, Bambu Lab printer connection and daily use of BambuHelper on ESP32-C3-Touch-LCD-1.28-16.",
+      "zh": "ESP32-C3-Touch-LCD-1.28-16 上 BambuHelper 固件的配网、打印机接入与日常使用。"
+    },
+    "updatedAt": "2026-12-26T09:13:01.000Z"
+  },
+  {
+    "id": "1.-Introduction",
+    "path": "/docs/1.-Introduction/",
+    "category": "printer-kits",
+    "title": {
+      "en": "1. Introduction",
+      "zh": "1. 引言"
+    },
+    "description": {
+      "en": "Venture XL introduction covering the 600mm coreXY kit inspired by VORON V2.4, its CNC parts, electronics, mechanical features and bill of materials.",
+      "zh": "Venture XL 套件简介，介绍 600mm³ CoreXY 结构、H723 与 RK3568 电子方案、CNC 加工件、封闭腔体和物料清单，打印头与控制盒预组装，便于了解整机配置与后续升级空间。"
+    },
+    "updatedAt": "2026-11-17T08:12:36.000Z"
+  },
+  {
+    "id": "2.1-Frame-assembly",
+    "path": "/docs/2.1-Frame-assembly/",
+    "category": "printer-kits",
+    "title": {
+      "en": "2.1 Frame assembly",
+      "zh": "2.1 框架组装"
+    },
+    "description": {
+      "en": "Venture XL frame assembly guide covering material sorting, bottom and top frame building, frame columns, and Z-axis guide rail installation.",
+      "zh": "Venture XL 框架组装步骤，从铝型材分拣开始，在平整台面上依次完成顶部与底部框架、四根立柱、Z 轴直线导轨和热床支撑型材的安装与找平。"
+    },
+    "updatedAt": "2026-11-17T08:12:36.000Z"
+  },
+  {
+    "id": "2.2-Z-motor-and-tensioner-assembly",
+    "path": "/docs/2.2-Z-motor-and-tensioner-assembly/",
+    "category": "printer-kits",
+    "title": {
+      "en": "2.2 Z motor and tensioner assembly",
+      "zh": "2.2 Z轴电机与张紧器组件"
+    },
+    "description": {
+      "en": "Venture XL Z motor and tensioner assembly steps, including left and right belt tensioner builds, Z motor mounts and mounting on the printer frame.",
+      "zh": "Venture XL Z 轴电机与张紧器组件装配，包含左右侧皮带张紧器、Z 轴电机组件、惰轮方向核对和电机线槽内布线，注意区分左右件与空转方向，按图示完成安装。"
+    },
+    "updatedAt": "2026-11-17T08:12:36.000Z"
+  }
+]
