@@ -1,45 +1,34 @@
 ---
 id: H36-Combo-V2
 title: H36 Combo V2
-description: "H36 Combo V2 high temperature Klipper toolboard: STM32G431CBT3, 125 C operation in CAN mode, TMC2209, ADXL345, USB hub, pinout and silkscreen corrections."
+description: "H36 Combo V2.0 high-temperature Klipper toolboard based on STM32G431CBT3, with CAN/USB communication, pinout, fan wiring, firmware setup and DFU flashing."
 slug: /H36-Combo-V2
 sidebar_position: 10
 source_file: H36 Combo V2.md
 source_language: en
-helplook_source: Modules/H36 Combo V2.md
+helplook_source: "Modules/H36 Combo V2.md"
 ---
 
-![img](/images/H36_combo_V1_top.png)
-
+![img](/images/helplook-export-20261230--20360396d66d--8e5ac7440b4240172e1cefc33698d1b0.png)
 
 :::warning Note
 
-
 - Since there is no 125 degree Celsius USB-HUB chip, the 125 degree Celsius operating environment is limited to CANBUS mode；
 - Klipper currently does not support 125 degree Celsius accelerometers, so the 125 degree Celsius operating environment does not include accelerometers. The default version of H36 is ADXL345, which has a maximum operating temperature of 85 degrees Celsius. The 105 degree Celsius ADXL345-EP version is optional, but it is more expensive.
-
 :::
-
 
 <!--
 !!! bug Silkscreen Error
 Sorry for the same silkscreen error on V2.0:
 Please note! The +/- silkscreen markings on the Heater connector (HE0) are reversed. To avoid accidental damage to the motherboard and components during wiring,please refer to the following instructions:
-
-![](/images/h36-combo-v2--figure-02.png)
-
+![](/images/helplook-export-20261230--041dbb6f905b--6979758fea425.png)
 !!!
 -->
-
 :::danger Silkscreen Error
 
-
 The + and - on the HE0 top silkscreen is incorrect, these are swapped. Bottom silkscreen is correct. See image below and Pin Out for correction.
-
-![](/images/h36-combo--figure-03.png)
-
+![](/images/helplook-export-20261230--6001cdd02443--69999003506a0.png)
 :::
-
 
 # Introduction
 
@@ -94,14 +83,10 @@ Print Head with NEMA14/36mm Motor
 
 # Operating limits
 
-
 :::warning Waining
-
 The following values ​​are tested at room temperature of 25°C. Please do not keep the highest peak value running for a long time!
 Please do a good job of cooling the board in a higher temperature environment.
-
 :::
-
 
 | **Stepper drivers**           | Up to 2.0A peak current                                  |
 | ----------------------------- | -------------------------------------------------------- |
@@ -114,7 +99,7 @@ Please do a good job of cooling the board in a higher temperature environment.
 
 ## Pin Out
 
-![](/images/h36-combo-v2--pin-out.png)
+![](/images/helplook-export-20261230--a0984797986b--69d77b7db7721.png)
 
 
 Thanks to Esoterical for creating this image.
@@ -177,25 +162,21 @@ CAN USB switch: PA2
 
 **For more info, Please refer to STM32G431CBT3 datasheet**
 
-
 :::note How to Use Hardware I2C
-
 - Based on the G431 header files within Klipper, you should select PA13/PA14 or PA14/PA15 as the hardware I2C interface to connect your external devices—such as the I2C Eddy.
 - According to feedback from some customers, it appears that PA14/PA15 is easier to use.
 - You can also get more information from the Klipper documentation：
 https://www.klipper3d.org/Config_Reference.html?h=i2c#common-i2c-settings
 
-![](/images/h36-combo-v2--extra-pins-function.png)
-
+![](/images/helplook-export-20261230--fb0ab68aa3d1--6a180cfe377ed.png)
 
 :::
-
 
 ## Description Of Connections
 
 IO.0 and IO.1 are located in the same connector and can be used as XY endstops, and IO.2 can be used as a probe. In addition, IO.0 - IO.5 have level conversion (with pull-up resistors) , IO.01, IO.2 have voltage selectors (5V or 24V) pin header, IO.3 IO.4 have voltage selectors (5V or 24V) pads. All the IOs can be used as inputs or outputs, such as RGB ,Servo, Endstops, and can be configured according to your other needs.
 
-![](/images/h36-combo-v2--description-of-connections.png)
+![](/images/helplook-export-20261230--48c4d286d170--697b044c2526d.png)
 
 
 
@@ -243,13 +224,9 @@ shutdown_speed: 0
 
 ## 4 Wire Fans
 
-
 :::info Info
-
 This info is based on the Creality K1 4020 blower fan, thank you to user EAZY for their work on this setup.
-
 :::
-
 
 4 wire fans require the use of 2 connectors to enable the control on the PWM wire and to monitor the TACH wire.
 
@@ -263,7 +240,7 @@ TACH > PB14
 **IO.3:**
 PWM > PA10
 
-![](/images/h36-combo-v2--wire-fans.png)
+![](/images/helplook-export-20261230--4fb3cb568d62--6a390ab28fb2d.png)
 
 
 ### Creality 4020 Blower Fan Pin Out
@@ -272,13 +249,12 @@ Red > 24V
 Black > GND
 Green > PWM
 Yellow > TACH
-
-![](/images/h36-combo-v2--creality-4020-blower-fan-pin-out.jpg)
+![](/images/helplook-export-20261230--d46b312234c8--6a3904e66c489.jpg)
 
 ### Configuration
 
 
-```language
+```ini
 [output_pin fan0_power] #keeps 24V on for part cooling fan as GND(PB12) is a mosfet
 pin: H36_combo:PB12
 value: 1
@@ -306,20 +282,16 @@ XT30 and USB2/CAN both use USB to communicate refer to the instructions below fo
 IO.0+1 , IO.2 , Fan0 , Fan1 can select the power supply voltage through the jumper cap.
 As shown in the figure, the two pins on the left are connected together for 24V, and the two pins on the right are connected together for 5V.
 
-![](/images/h36-combo-v2--header-jumpers.png)
-
+![](/images/helplook-export-20261230--c449adfffba0--697b03e89ab6d.png)
 
 
 :::note NOTE
-
 Please note that if these interfaces are used as outputs, the high-level voltage of the output is consistent with the voltage selected by the jumper. Please make sure that your peripherals can withstand the range. Generally speaking, only SSR in the accessories of 3D printers can withstand 9-36V control voltage.
-
 :::
-
 
 # LED Indicators
 
-![img](/images/H36_combo_V1_led.png)
+![img](/images/helplook-export-20261230--4f92229007f3--20d025b434609f925ec7500ab7cb5aa2.png)
 
 | LED name | Indicate                                                                                                                                                                                                                                                                                | Remark |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -338,7 +310,7 @@ H36 combo V2 can be connected to Pi via USB or CANBUS. Select by PA2, refer to U
 
 ### Via CAN
 
-![img](/images/H36_combo_V1_conn_CAN.png)
+![img](/images/helplook-export-20261230--35310a92c8c6--82edbaee1942dcb917a061effbce6497.png)
 
 Since the Raspberry Pi does not have a CANBUS interface, it is usually connected only after the CANBUS interface is expanded through an expansion chip. Commonly used ones include the MCP2518 SPI to CAN module (CanHat), USB to CAN module (eg: UCAN), Klipper USB to CAN Bridge Mode, and a Linux host computer with a native CAN interface (eg: CM68).
 
@@ -346,7 +318,12 @@ Since the Raspberry Pi does not have a CANBUS interface, it is usually connected
 
 When using USB connection, you can use the adapter board we provide to directly connect to the USB interface of PI.
 
-![img](/images/H36_combo_V1_conn_USB.png)
+![](/images/helplook-export-20261230--572b024af970--6b2a8efea9a65.png)
+
+
+#####  USB Adapter Wiring
+
+![](/images/helplook-export-20261230--ea26a36b26be--6b1183181b3b8.jpg)
 
 # Firmware Guide
 
@@ -363,12 +340,9 @@ make menuconfig
 make flash FLASH_DEVICE=0483:df11
 ```
 **USB**
-
-![](/images/h36-combo-v2--with-katapult-bootloader-03.png)
-
+![](/images/helplook-export-20261230--35db7e0be538--6979e5c000172.png)
 **CAN**
-
-![](/images/h36-combo-v2--with-katapult-bootloader-04.png)
+![](/images/helplook-export-20261230--2cf3a7b6a75b--6979e60a4472e.png)
 
 ```shell
 cd ~/klipper
@@ -381,28 +355,21 @@ python3 flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <uuid>
 python3 flashtool.py -d <serial device> -b <baud_rate> -f ~/klipper/out/klipper.bin
 ```
 **USB**
-
-![](/images/h36-combo-v2--with-katapult-bootloader-01.png)
-
+![](/images/helplook-export-20261230--134432403846--6979d4e72fcff.png)
 **CAN**
-
-![](/images/h36-combo-v2--with-katapult-bootloader-02.png)
-
+![](/images/helplook-export-20261230--cbdb5d543c97--6979d538f0b99.png)
 ### Klipper With No Bootloader
 
 H36 uses the bootloader-free mode by default, and the configuration is as follows:
 **USB**
-
-![](/images/h36-combo-v2--klipper-with-no-bootloader-01.png)
-
+![](/images/helplook-export-20261230--a05bb9c925d5--6979d5a383a76.png)
 **CAN**
-
-![](/images/h36-combo-v2--klipper-with-no-bootloader-02.png)
+![](/images/helplook-export-20261230--466b1b478f07--6979d5d575df0.png)
 
 
 ## Firmware Upload
 
-![](/images/H36_combo_V1_firmware.png)
+![](/images/helplook-export-20261230--637eb7a9f52a--8aa7988623ca2a23f68edf82ee9ea180.png)
 
 Before executing the following commands, you need to enter DFU mode before you can compile and burn the firmware. As shown in the figure above,
 

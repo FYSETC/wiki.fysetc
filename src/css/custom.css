@@ -27,6 +27,7 @@
   --ifm-color-primary-contrast-foreground: #193583;
   --wiki-border: #e1e6f0;
   --wiki-surface: #f5f7fc;
+  --wiki-image-background: #fff;
   --wiki-muted: #657086;
   --ifm-menu-link-sublist-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 14.5 12 9.5 17 14.5' fill='none' stroke='%23657086' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ifm-menu-link-sublist-icon-filter: none;
@@ -69,6 +70,7 @@ button, input, select, textarea { font-family: var(--ifm-font-family-base); }
   --ifm-color-primary-contrast-foreground: #d8e2ff;
   --wiki-border: #303b53;
   --wiki-surface: #1c2537;
+  --wiki-image-background: #e5e8ee;
   --wiki-muted: #a8b4ca;
   --ifm-menu-link-sublist-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 14.5 12 9.5 17 14.5' fill='none' stroke='%23a8b4ca' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ifm-menu-link-sublist-icon-filter: none;
@@ -177,7 +179,7 @@ button, input, select, textarea { font-family: var(--ifm-font-family-base); }
 .theme-doc-markdown h3 { font-size: 22px; font-weight: 650; line-height: 1.4; margin-top: 30px; }
 .theme-doc-markdown h4 { font-size: 18px; font-weight: 600; line-height: 1.45; margin-top: 24px; }
 .theme-doc-markdown p { margin-bottom: 20px; }
-.theme-doc-markdown img { height: auto; max-width: 100%; max-height: none; object-fit: contain; border-radius: 6px; }
+.theme-doc-markdown img { height: auto; max-width: 100%; max-height: none; object-fit: contain; border-radius: 6px; background-color: var(--wiki-image-background); }
 .wiki-doc-content img[data-zoomable='true'] { cursor: zoom-in; }
 .wiki-doc-content img[data-zoomable='true']:focus-visible { outline: 3px solid var(--wiki-brand); outline-offset: 5px; }
 .theme-doc-markdown table { display: block; max-width: 100%; overflow-x: auto; font-size: 14px; line-height: 1.65; border-radius: 6px; }

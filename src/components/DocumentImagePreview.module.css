@@ -84,7 +84,7 @@
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--ifm-background-color);
+  background: var(--wiki-image-background, var(--ifm-background-color));
 }
 
 .viewport:focus-visible {

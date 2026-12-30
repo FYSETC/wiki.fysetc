@@ -2,39 +2,28 @@
 sidebar_position: 40
 id: H36_Combo
 title: H36 Combo
-description: "H36 Combo V1 high temperature Klipper toolboard: STM32G0B1T3, 125 C in CAN mode, TMC2209, ADXL345, USB and CAN wiring, pinout and silkscreen errors."
+description: "H36 Combo V1 high-temperature Klipper toolboard based on STM32G0B1T3, with version notes, pinout, fan setup, USB/CAN wiring, firmware flashing and DFU troubleshooting."
 slug: /H36_Combo
 source_file: H36_Combo.md
 source_language: en
 ---
 
-![img](/images/H36_combo_V1_top.png)
-
+![img](/images/helplook-export-20261230--d5ea41f789ff--H36_combo_V1_top.png)
 
 :::warning Note
 
-
 - Since there is no 125 degree Celsius USB-HUB chip, the 125 degree Celsius operating environment is limited to CANBUS mode；
 - Klipper currently does not support 125 degree Celsius accelerometers, so the 125 degree Celsius operating environment does not include accelerometers. The default version of H36 is ADXL345, which has a maximum operating temperature of 85 degrees Celsius. The 105 degree Celsius ADXL345-EP version is optional, but it is more expensive.
-
 :::
 
-
-
 :::danger Silkscreen Error
-
 Sorry for the same silkscreen error on V1.2 and V1.3:
 The L/DM and H/DP markings on the back of the XT30 connector are reversed, the top layer is correct.
 To avoid confusion, please refer to the following instructions:
-
-![](/images/h36-combo--figure-02.png)
-
+![](/images/helplook-export-20261230--9c6daab01382--6837b7a94b781.png)
 The + and - on the HE0 top silkscreen is incorrect, these are swapped. Bottom silkscreen is correct. See image below and Pin Out for correction.
-
-![](/images/h36-combo--figure-03.png)
-
+![](/images/helplook-export-20261230--6001cdd02443--69999003506a0.png)
 :::
-
 
 
 
@@ -66,13 +55,9 @@ V1.2
 \-------------------------------------
 
 V1.3 (Currently Available)
-
 :::note Note
-
 V1.3 only makes hardware changes and does not affect any software configuration.
-
 :::
-
 
 1.Add level_shift to FAN_TACH
 
@@ -127,14 +112,10 @@ Print Head with NEMA14/36mm Motor
 
 # Operating Limits
 
-
 :::warning Warning
-
 The following values ​​are tested at room temperature of 25°C. Please do not keep the highest peak value running for a long time!
 Please do a good job of cooling the board in a higher temperature environment.
-
 :::
-
 
 | **Stepper drivers**           | Up to 2.0A peak current                                  |
 | ----------------------------- | -------------------------------------------------------- |
@@ -147,7 +128,7 @@ Please do a good job of cooling the board in a higher temperature environment.
 
 ## Pin Out
 
-![](/images/h36-combo--pin-out.png)
+![](/images/helplook-export-20261230--58ed2539c4b8--69998bd5a4842.png)
 
 Thanks to Esoterical for creating this image.
 
@@ -196,12 +177,25 @@ CAN USB switch: PA2
 # Logic High = COM to B PORT  USB
 
 ```
+## Extra Pins Function
+
+| Pin Number | Pin name | Pin type | I/O structure | Alternate function | Additional functions |
+| - | - | - | - | - | - |
+|44| PB5 |I/O |FT |SPI1_MOSI/I2S1_SD, TIM3_CH2, TIM16_BKIN, FDCAN2_RX, LPTIM1_IN1, I2C1_SMBA, COMP2_OUT, USART5_RTS_DE_CK, SPI3_MOSI | WKUP6| 
+|43| PB4| I/O|FT_a |SPI1_MISO/I2S1_MCK, TIM3_CH1, USART5_RX, USART1_CTS, TIM17_BKIN, I2C3_SDA, EVENTOUT, I2C2_SDA, SPI3_MISO |COMP2_INP0 | 
+|42| PB3| I/O|FT_a |SPI1_SCK/I2S1_CK, TIM1_CH2, TIM2_CH2, USART5_TX, USART1_RTS_DE_CK, I2C3_SCL, EVENTOUT, I2C2_SCL, SPI3_SCK|COMP2_INM6 | 
+|1| PC13 | I/O|FT |TIM1_BKIN |TAMP_IN1, RTC_TS, RTC_OUT1, WKUP2 | 
+|45| PB6 |I/O |FT_fa| USART1_TX, TIM1_CH3, TIM16_CH1N, FDCAN2_TX, SPI2_MISO/I2S2_MCK, LPTIM1_ETR, I2C1_SCL, EVENTOUT, USART5_CTS, TIM4_CH1, LPUART2_TX| COMP2_INP1| 
+|40| PD2| I/O| FT_cs| USART3_RTS_DE_CK, TIM3_ETR, TIM1_CH1N, USART5_RX|UCPD2_CC2 | 
+|41| PD3| I/O| FT_ds|USART2_CTS, SPI2_MISO/I2S2_MCK, TIM1_CH2N, USART5_TX | UCPD2_DBCC2 | 
+
+**For more info, Please refer to STM32G0B1T3 datasheet**
 
 ## Description Of Connections：
 
 IO.0 and IO.1 are located in the same connector and can be used as XY endstops, and IO.2 can be used as a probe. In addition, IO.0 - IO.5 have level conversion (with pull-up resistors) , IO.01, IO.2 have voltage selectors (5V or 24V) pin header, IO.3 IO.4 have voltage selectors (5V or 24V) pads. All the IOs can be used as inputs or outputs, such as RGB ,Servo, Endstops, and can be configured according to your other needs.
 
-![H36 connector](/images/H36_combo_V1_connector.png)
+![H36 connector](/images/helplook-export-20261230--971b700bfea3--H36_combo_V1_connector.png)
 
 | Connector             | Pin                                 | Default function                                                                                                    | Altermate      |
 | --------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -220,7 +214,7 @@ IO.0 and IO.1 are located in the same connector and can be used as XY endstops, 
 | HE0                   | PA7                                 | Mosfet Output, Heating rod control, 5A Max                                                                          |                |
 | MOTOR                 |                                     | For two-phase stepper motor,                                                                                        |                |
 | USB1, USB-C connector |                                     | Connected to the CH334PHUB chip, up to 4 USB2.0 devices (MCU/USB1/USB2/USB3)                                        |                |
-
+## Connecting Fans
 
 ## 2 x 2 Wire Fans
 
@@ -230,7 +224,7 @@ For example if your fans are connected to Fan1 & Fan2, the config would look lik
 
 ```ini
 [multi_pin cooling] # 2x fan part cooling
-pins: H36_combo:PB2, H36_combo:PB0
+pins: H36_combo:PB15, H36_combo:PB13
 
 [fan] # Part cooling fan
 pin: multi_pin: cooling
@@ -241,10 +235,9 @@ hardware_pwm: false
 shutdown_speed: 0
 ```
 
-
 ## LED Indications：
 
-![img](/images/H36_combo_V1_led.png)
+![img](/images/helplook-export-20261230--c8823cd25963--H36_combo_V1_led.png)
 
 | LED name | Indicate                                                                                                                                                                                                                                                                                | Remark |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -258,27 +251,21 @@ shutdown_speed: 0
 ## USB / CAN Selection
 
 XT30 and USB2/CAN both use CAN to communicate
-
-![img](/images/H36_klipper_nobootloader_CAN.png)
+![img](/images/helplook-export-20261230--cb3898921310--H36_klipper_nobootloader_CAN.png)
 
 XT30 and USB2/CAN both use USB to communicate
-
-![img](/images/H36_klipper_nobootloader_USB.png)
+![img](/images/helplook-export-20261230--2a51ef77dbc3--H36_klipper_nobootloader_USB.png)
 
 ## Header Jumpers:
 
 IO.0+1 , IO.2 , Fan0 , Fan1 can select the power supply voltage through the jumper cap.
 As shown in the figure, the two pins on the left are connected together for 24V, and the two pins on the right are connected together for 5V.
 
-![img](/images/H36_combo_V1_jumper.png)
-
+![img](/images/helplook-export-20261230--ae2316b4f46f--H36_combo_V1_jumper.png)
 
 :::note NOTE
-
 Please note that if these interfaces are used as outputs, the high-level voltage of the output is consistent with the voltage selected by the jumper. Please make sure that your peripherals can withstand the range. Generally speaking, only SSR in the accessories of 3D printers can withstand 9-36V control voltage.
-
 :::
-
 
 ## Communication
 
@@ -288,7 +275,7 @@ SB combo V2 can be connected to Pi via USB or CANBUS. Select by PA2, refer to US
 
 #### Via CAN
 
-![img](/images/H36_combo_V1_conn_CAN.png)
+![img](/images/helplook-export-20261230--fce5da8ee5ae--H36_combo_V1_conn_CAN.png)
 
 Since the Raspberry Pi does not have a CANBUS interface, it is usually connected only after the CANBUS interface is expanded through an expansion chip. Commonly used ones include the MCP2518 SPI to CAN module (CanHat), USB to CAN module (eg: UCAN), Klipper USB to CAN Bridge Mode, and a Linux host computer with a native CAN interface (eg: CM68).
 
@@ -296,7 +283,12 @@ Since the Raspberry Pi does not have a CANBUS interface, it is usually connected
 
 When using USB connection, you can use the adapter board we provide to directly connect to the USB interface of PI.
 
-![img](/images/H36_combo_V1_conn_USB.png)
+![](/images/helplook-export-20261230--1b4774f354ee--6b2a8f48ca62c.png)
+
+
+#####  USB Adapter Wiring
+
+![](/images/helplook-export-20261230--ea26a36b26be--6b1183181b3b8.jpg)
 
 # Firmware Guide
 
@@ -313,9 +305,9 @@ make menuconfig
 make flash FLASH_DEVICE=0483:df11
 ```
 
-![H36_katapult_8kb_USB](/images/H36_katapult_8kb_USB.png)
+![H36_katapult_8kb_USB](/images/helplook-export-20261230--af5d97a73e78--H36_katapult_8kb_USB.png)
 
-![H36_katapult_8kb_CAN](/images/H36_katapult_8kb_CAN.png)
+![H36_katapult_8kb_CAN](/images/helplook-export-20261230--40c297f1ed7c--H36_katapult_8kb_CAN.png)
 
 ```shell
 cd ~/klipper
@@ -328,21 +320,21 @@ python3 flashtool.py -i can0 -f ~/klipper/out/klipper.bin -u <uuid>
 python3 flashtool.py -d <serial device> -b <baud_rate>
 ```
 
-![H36_klipper_8kb_CAN](/images/H36_klipper_8kb_CAN.png)
+![H36_klipper_8kb_CAN](/images/helplook-export-20261230--d99c8587a5f2--H36_klipper_8kb_CAN.png)
 
-![H36_klipper_8kb_USB](/images/H36_klipper_8kb_USB.png)
+![H36_klipper_8kb_USB](/images/helplook-export-20261230--8812aa90aedc--H36_klipper_8kb_USB.png)
 
 ### Klipper With No Bootloader
 
 H36 uses the bootloader-free mode by default, and the configuration is as follows:
 
-![H36_klipper_nobootloader_CAN](/images/H36_klipper_nobootloader_CAN.png)
+![H36_klipper_nobootloader_CAN](/images/helplook-export-20261230--cb3898921310--H36_klipper_nobootloader_CAN.png)
 
-![H36_klipper_nobootloader_USB](/images/H36_klipper_nobootloader_USB.png)
+![H36_klipper_nobootloader_USB](/images/helplook-export-20261230--2a51ef77dbc3--H36_klipper_nobootloader_USB.png)
 
 ## Firmware Upload
 
-![](/images/H36_combo_V1_firmware.png)
+![](/images/helplook-export-20261230--c85684be306a--H36_combo_V1_firmware.png)
 
 Before executing the following commands, you need to enter DFU mode before you can compile and burn the firmware. As shown in the figure above,
 
@@ -392,16 +384,11 @@ There are two reasons:
   3.3V/5V <-----> 3.3V/5V
   GND <-----> GND
 - C. Connect STLINK to the computer and set STLINK as follows: (STM32CubeProgrammer software is used here, you can download it from ST official website)
-
-  ![](/images/h36-combo--1-why-i-can-t-enter-the-dfu-mode-01.png)
-
+  ![](/images/helplook-export-20261230--bcdacdeb0533--67f33dfc2543b.png)
 - D. Click CONNECT, you will see your G0B1 device in area B. If any error is prompted, please return to check the wiring sequence and power supply;
 - E. Click the "OB" icon ----> User Configration, scroll down to find the "nBOOT_SEL" option, click the box on the right, and cancel the selection here, that is, make sure there is no "check mark" here;
-
-  ![](/images/h36-combo--1-why-i-can-t-enter-the-dfu-mode-02.png)
-
-  ![](/images/h36-combo--1-why-i-can-t-enter-the-dfu-mode-03.png)
-
+  ![](/images/helplook-export-20261230--c0cea02f2008--67f33e0d0d017.png)
+  ![](/images/helplook-export-20261230--2f622be28788--67f33e1b0031d.png)
 - F. Click the "Apply" button below to apply the setting;
 - G. To ensure correct operation, it is recommended to unplug the USB cable of STLINK at the computer, plug it in again, and repeat the above operation to ensure that the "nBOOT_SEL" option has been correctly changed.
   Through the above operation, G0B1 can enter DFU by pressing the button.
